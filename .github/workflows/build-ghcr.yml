@@ -11,7 +11,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/teva-ukraine/openwebui-custom
+  IMAGE_NAME: ghcr.io/valerie-chobanu/openwebui-custom
 
 jobs:
   build:

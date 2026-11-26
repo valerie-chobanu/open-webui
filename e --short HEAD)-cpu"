@@ -1,0 +1,22 @@
+[1mdiff --git a/Dockerfile b/Dockerfile[m
+[1mindex 88ffd0975..4efb344c7 100644[m
+[1m--- a/Dockerfile[m
+[1m+++ b/Dockerfile[m
+[36m@@ -24,7 +24,7 @@[m [mARG UID=0[m
+ ARG GID=0[m
+ [m
+ ######## WebUI frontend ########[m
+[31m-FROM --platform=$BUILDPLATFORM node:22-alpine3.20 AS build[m
+[32m+[m[32mFROM node:22-alpine3.20 AS build[m
+ ARG BUILD_HASH[m
+ [m
+ # Set Node.js options (heap limit Allocation failed - JavaScript heap out of memory)[m
+[36m@@ -36,7 +36,7 @@[m [mWORKDIR /app[m
+ RUN apk add --no-cache git[m
+ [m
+ COPY package.json package-lock.json ./[m
+[31m-RUN npm ci --force[m
+[32m+[m[32mRUN npm ci --force --onnxruntime-node-install-cuda=skip[m
+ [m
+ COPY . .[m
+ ENV APP_BUILD_HASH=${BUILD_HASH}[m
